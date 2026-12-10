@@ -39,16 +39,18 @@ describe('landing page', () => {
     expect(await res.json()).toMatchObject({ mcp: new URL('/mcp', base).href });
   });
 
-  it('sends a browser that opens /mcp to the landing page', async () => {
+  it('answers a browser that opens /mcp with 405 and the landing page', async () => {
     const res = await fetch(new URL('/mcp', base), { headers: { accept: BROWSER_ACCEPT }, redirect: 'manual' });
-    expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe('/');
+    expect(res.status).toBe(405);
+    expect(res.headers.get('allow')).toBe('POST');
+    expect(res.headers.get('content-type')).toMatch(/^text\/html/);
+    expect(await res.text()).toContain(new URL('/mcp', base).href);
   });
 
-  it('still answers MCP clients on GET /mcp with the OAuth challenge', async () => {
-    const res = await fetch(new URL('/mcp', base), { headers: { accept: 'text/event-stream' }, redirect: 'manual' });
-    expect(res.status).toBe(401);
-    expect(res.headers.get('www-authenticate')).toContain('resource_metadata=');
+  it('answers MCP clients on GET /mcp with 405 and a JSON-RPC error', async () => {
+    const res = await fetch(new URL('/mcp', base), { headers: { accept: 'text/event-stream' } });
+    expect(res.status).toBe(405);
+    expect(await res.json()).toMatchObject({ error: { message: 'Method not allowed' } });
   });
 
   it('tells browsers apart from MCP clients', () => {

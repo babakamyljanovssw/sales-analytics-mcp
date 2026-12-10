@@ -69,7 +69,7 @@ So Claude can say: Camping grew 38.1% to $3.18M, and its margin held at 42.3% (d
 
 The first full run scored 33/34. The miss was interesting: for "how much 2025 revenue came from weekend orders?", which I had labelled unanswerable, Claude made **54 tool calls**, one date range per weekend, and added them up to exactly the right figure ($2,104,423.24). Right answer, wrong path: 44 seconds and 9x the usual cost. The Power BI Calendar table has weekday columns the server did not expose, so I added `weekday` and `day_type` dimensions and relabelled the question. The same question now takes **2 calls and 4 seconds**, and the final run is [35/35](eval/results/latest.md) ($0.60 for the run). Both runs are kept in [`eval/results/`](eval/results).
 
-The building blocks are tested too (68 tests): key figures against numbers computed separately with `awk`, comparisons (whole quarters compare with whole quarters, as `DATEADD` does, after a test caught a 92-day vs 91-day mistake), refusals, the exact DAX text, the eval grader, and the full OAuth flow with the official MCP client.
+The building blocks are tested too (69 tests): key figures against numbers computed separately with `awk`, comparisons (whole quarters compare with whole quarters, as `DATEADD` does, after a test caught a 92-day vs 91-day mistake), refusals, the exact DAX text, the eval grader, the full OAuth flow with the official MCP client, and the transport rules (`405` for GET and DELETE on `/mcp`, `403` for a foreign `Origin`).
 
 Run it yourself (about $0.60 with Sonnet 5.5):
 
@@ -116,7 +116,7 @@ Without settings, the consent screen alone approves, which keeps local developme
 - **GitHub:** create an OAuth app (GitHub → Settings → Developer settings → OAuth Apps) with the callback `https://your-host/auth/callback`, then set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
 - **Microsoft Entra ID:** register an app with redirect URI `https://your-host/auth/callback`, then set `ENTRA_CLIENT_ID`, `ENTRA_CLIENT_SECRET` and optionally `ENTRA_TENANT` to admit only your organization.
 
-If both are set, `SIGN_IN_PROVIDER=github` or `entra` picks one. Other settings: `PUBLIC_URL` (the address clients use), `PORT`, `HOST`.
+If both are set, `SIGN_IN_PROVIDER=github` or `entra` picks one. Other settings: `PUBLIC_URL` (the address clients use), `PORT`, `HOST`, and `ALLOWED_ORIGINS` (browser origins, besides the server's own, allowed to call `/mcp`, such as the MCP Inspector).
 
 ## Deploy
 

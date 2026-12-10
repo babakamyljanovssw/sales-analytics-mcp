@@ -1,5 +1,5 @@
 import cors from 'cors';
-import express, { type Request, type Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { getOAuthProtectedResourceMetadataUrl, mcpAuthRouter } from '@modelcontextprotocol/sdk/server/auth/router.js';
 import { requireBearerAuth } from '@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js';
 import { OAuthError } from '@modelcontextprotocol/sdk/server/auth/errors.js';
@@ -18,6 +18,8 @@ export interface AppOptions {
   dataset?: Dataset;
   /** Upstream sign-in (Microsoft Entra ID). Without it, the consent screen alone approves. */
   identityProvider?: IdentityProvider;
+  /** Browser origins, besides this server's own, allowed to call /mcp (e.g. the MCP Inspector). */
+  allowedOrigins?: string[];
 }
 
 /**
@@ -27,7 +29,7 @@ export interface AppOptions {
  * - MCP resource server: /mcp (Streamable HTTP, stateless) plus
  *   /.well-known/oauth-protected-resource/mcp (RFC 9728) so clients can discover the above.
  */
-export function createApp({ publicUrl, dataset = loadDataset(), identityProvider }: AppOptions) {
+export function createApp({ publicUrl, dataset = loadDataset(), identityProvider, allowedOrigins = [] }: AppOptions) {
   const mcpUrl = new URL('/mcp', publicUrl);
   const provider = new McpOAuthProvider(mcpUrl, Date.now, identityProvider);
   const landingPage = renderLandingPage(mcpUrl, identityProvider?.name);
@@ -82,15 +84,25 @@ export function createApp({ publicUrl, dataset = loadDataset(), identityProvider
     expectedResource: mcpUrl
   });
 
+  // The spec says servers MUST validate Origin and answer 403 when it is present and not
+  // allowed. Requests without Origin (Claude's connectors, CLIs, other servers) pass.
+  const origins = new Set([publicUrl.origin, ...allowedOrigins.map(o => new URL(o).origin)]);
+  const checkOrigin = (req: Request, res: Response, next: NextFunction) => {
+    const origin = req.headers.origin;
+    if (!origin || origins.has(origin)) return next();
+    res.status(403).json({ jsonrpc: '2.0', error: { code: -32000, message: 'Origin not allowed' } });
+  };
+
   const mcpCors = cors({
+    origin: [...origins],
     exposedHeaders: ['Mcp-Session-Id', 'WWW-Authenticate'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Mcp-Session-Id', 'Mcp-Protocol-Version', 'Last-Event-ID']
   });
-  app.options('/mcp', mcpCors);
+  app.options('/mcp', checkOrigin, mcpCors);
 
   // Stateless Streamable HTTP: a fresh server + transport per request, so any instance can
   // serve any request and nothing leaks between users.
-  app.post('/mcp', mcpCors, bearerAuth, express.json({ limit: '1mb' }), async (req: Request, res: Response) => {
+  app.post('/mcp', checkOrigin, mcpCors, bearerAuth, express.json({ limit: '1mb' }), async (req: Request, res: Response) => {
     const server = createMcpServer(dataset);
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     res.on('close', () => {
@@ -108,21 +120,19 @@ export function createApp({ publicUrl, dataset = loadDataset(), identityProvider
     }
   });
 
-  // No server-initiated streams or sessions in stateless mode.
-  const notAllowed = (_req: Request, res: Response) => {
-    res
-      .status(405)
-      .set('Allow', 'POST')
-      .json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed' }, id: null });
+  // No server-initiated SSE stream and no sessions here, so the spec's answer to GET and DELETE
+  // is 405. A person who opens the address in a browser gets the same 405, with the landing
+  // page as its body so they still see how to connect.
+  const notAllowed = (req: Request, res: Response) => {
+    res.status(405).set('Allow', 'POST');
+    if (wantsHtml(req.headers.accept)) {
+      res.set({ ...LANDING_HEADERS, 'Cache-Control': 'no-store' }).send(landingPage);
+      return;
+    }
+    res.json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed' }, id: null });
   };
-  // A person who opens the MCP address in a browser gets the landing page instead of a
-  // 401. MCP clients never ask for text/html, so they still get the OAuth challenge.
-  app.get('/mcp', (req: Request, res: Response, next) => {
-    if (!req.headers.authorization && wantsHtml(req.headers.accept)) return res.redirect(302, '/');
-    next();
-  });
-  app.get('/mcp', mcpCors, bearerAuth, notAllowed);
-  app.delete('/mcp', mcpCors, bearerAuth, notAllowed);
+  app.get('/mcp', checkOrigin, mcpCors, notAllowed);
+  app.delete('/mcp', checkOrigin, mcpCors, notAllowed);
 
   app.get('/healthz', (_req, res) => {
     res.json({ ok: true });

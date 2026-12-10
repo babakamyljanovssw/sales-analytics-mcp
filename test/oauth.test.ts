@@ -317,9 +317,26 @@ describe('tokens', () => {
     expect((await callMcp(tokens.access_token)).status).toBe(401);
   });
 
-  it('stateless mode refuses GET and DELETE on /mcp', async () => {
+  it('answers GET and DELETE on /mcp with 405, signed in or not', async () => {
     const { tokens } = await login();
-    const res = await fetch(mcpUrl, { headers: { authorization: `Bearer ${tokens.access_token}` } });
-    expect(res.status).toBe(405);
+    for (const method of ['GET', 'DELETE']) {
+      for (const headers of [{ accept: 'text/event-stream' }, { accept: 'text/event-stream', authorization: `Bearer ${tokens.access_token}` }] as Record<string, string>[]) {
+        const res = await fetch(mcpUrl, { method, headers });
+        expect(res.status).toBe(405);
+        expect(res.headers.get('allow')).toBe('POST');
+      }
+    }
+  });
+
+  it('refuses a foreign Origin with 403, and allows its own origin or none', async () => {
+    const { tokens } = await login();
+    const foreign = await fetch(mcpUrl, { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/json', authorization: `Bearer ${tokens.access_token}` }, body: '{}' });
+    expect(foreign.status).toBe(403);
+    expect(await foreign.json()).toEqual({ jsonrpc: '2.0', error: { code: -32000, message: 'Origin not allowed' } });
+    const preflight = await fetch(mcpUrl, { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'POST' } });
+    expect(preflight.status).toBe(403);
+    const own = await fetch(mcpUrl, { method: 'OPTIONS', headers: { origin: base.origin, 'access-control-request-method': 'POST' } });
+    expect(own.headers.get('access-control-allow-origin')).toBe(base.origin);
+    expect((await callMcp(tokens.access_token)).status).toBe(200); // no Origin header
   });
 });

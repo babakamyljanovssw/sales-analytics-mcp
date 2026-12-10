@@ -10,7 +10,9 @@ const publicUrl = new URL(process.env.PUBLIC_URL ?? `http://localhost:${port}`);
 
 const identityProvider = signInProvider();
 
-const { app, mcpUrl } = createApp({ publicUrl, identityProvider });
+const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(o => o.trim()).filter(Boolean);
+
+const { app, mcpUrl } = createApp({ publicUrl, identityProvider, allowedOrigins });
 
 const server = app.listen(port, host, () => {
   console.log(`Sales Analytics MCP server listening on ${host}:${port}`);
