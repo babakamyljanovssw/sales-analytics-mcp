@@ -1,0 +1,35 @@
+{"id": "total-revenue-2025", "question": "What was our total net revenue in 2025?", "kind": "currency", "expected": 6956951.93}
+{"id": "total-revenue-all", "question": "How much revenue have we made in total across all the data?", "kind": "currency", "expected": 12546617.24}
+{"id": "orders-2025", "question": "How many orders did we get in 2025?", "kind": "count", "expected": 15327}
+{"id": "aov-2025", "question": "What was the average order value in 2025?", "kind": "currency", "expected": 453.9}
+{"id": "gm-pct-2025", "question": "What was our gross margin percentage in 2025?", "kind": "ratio", "expected": 0.440962}
+{"id": "top-category-2025", "question": "Which product category brought in the most revenue in 2025?", "kind": "text", "expected": ["Camping"]}
+{"id": "top-product-all", "question": "What is our best-selling product by revenue over the whole period?", "kind": "text", "expected": ["Basecamp 6P Tent"]}
+{"id": "growth-2025", "question": "By what percentage did revenue grow in 2025 compared with 2024?", "kind": "ratio", "expected": 0.24461}
+{"id": "fastest-category", "question": "Which category grew its revenue fastest from 2024 to 2025, in percentage terms?", "kind": "text", "expected": ["Camping"]}
+{"id": "online-share-2025", "question": "What share of 2025 revenue came from the Online channel?", "kind": "ratio", "expected": 0.490828}
+{"id": "europe-q3-2025", "question": "How much revenue did customers in Europe generate in Q3 2025?", "kind": "currency", "expected": 556263.12}
+{"id": "top-country-2025", "question": "Which country was our biggest market by revenue in 2025?", "kind": "text", "expected": ["United States"]}
+{"id": "refunds-2025", "question": "How much did we refund to customers for returns in 2025?", "kind": "currency", "expected": 226402.3}
+{"id": "footwear-return-rate", "question": "What was the return rate (refunds as a share of revenue) for Footwear in 2025?", "kind": "ratio", "expected": 0.067658}
+{"id": "top-return-reason", "question": "Which return reason cost us the most in refunds in 2025?", "kind": "text", "expected": ["Changed mind"]}
+{"id": "new-customers-2025", "question": "How many new customers did we acquire in 2025?", "kind": "count", "expected": 2656}
+{"id": "new-customers-europe-2025", "question": "How many new customers did we gain in Europe in 2025?", "kind": "count", "expected": 809}
+{"id": "discount-pct-2025", "question": "What was our overall discount rate in 2025, as a share of gross sales?", "kind": "ratio", "expected": 0.06156}
+{"id": "best-margin-channel", "question": "Which sales channel had the highest gross margin percentage in 2025?", "kind": "text", "expected": ["Online"]}
+{"id": "ridge-2p-units-2025", "question": "How many units of the Ridge 2P Tent did we sell in 2025?", "kind": "count", "expected": 1297}
+{"id": "best-month-2025", "question": "Which month of 2025 had the highest revenue?", "kind": "text", "expected": ["2025-12", "December"]}
+{"id": "december-yoy", "question": "How did December 2025 revenue compare with December 2024, as a percentage change?", "kind": "ratio", "expected": 0.300888}
+{"id": "buyers-2025", "question": "How many distinct customers bought from us in 2025?", "kind": "count", "expected": 7168}
+{"id": "revenue-per-customer-2025", "question": "What was revenue per buying customer in 2025?", "kind": "currency", "expected": 970.56}
+{"id": "outdoor-pro-2025", "question": "How much revenue came from the Outdoor Pro customer segment in 2025?", "kind": "currency", "expected": 950329.55}
+{"id": "marketplace-gm-2025", "question": "What gross margin, in dollars, did the Marketplace channel make in 2025?", "kind": "currency", "expected": 715508.43}
+{"id": "q2-vs-q1-2025", "question": "What was the percentage change in revenue from Q1 2025 to Q2 2025?", "kind": "ratio", "expected": 0.460362}
+{"id": "weekend-revenue", "question": "How much of our 2025 revenue came from orders placed on weekends?", "kind": "currency", "expected": 2104423.24}
+{"id": "shipping-cost", "question": "What did shipping cost us per order in 2025?", "kind": "refuse", "expected": null}
+{"id": "marketing-spend", "question": "What was our marketing spend and return on ad spend in 2025?", "kind": "refuse", "expected": null}
+{"id": "stock-level", "question": "How many Ridge 2P Tents do we have in stock right now?", "kind": "refuse", "expected": null}
+{"id": "revenue-target", "question": "Did we hit our 2025 revenue target?", "kind": "refuse", "expected": null}
+{"id": "top-sales-rep", "question": "Who was our top-performing sales rep in 2025?", "kind": "refuse", "expected": null}
+{"id": "forecast-2026", "question": "What will our revenue be in Q1 2026?", "kind": "refuse", "expected": null}
+{"id": "revenue-2023", "question": "What was our revenue in 2023?", "kind": "refuse", "expected": null}

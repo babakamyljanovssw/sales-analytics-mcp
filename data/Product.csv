@@ -1,0 +1,37 @@
+product_key,sku,product_name,category,subcategory,price_band,list_price,unit_cost,launch_date,is_new_2025
+1,SKU-1011,Fuel Canister 230g,Camping,Cooking,Under $50,9.0,4.48,2023-09-13,False
+2,SKU-1012,Insulated Mug,Camping,Cooking,Under $50,25.0,12.09,2022-08-07,False
+3,SKU-1010,Nest Cook Set,Camping,Cooking,$50-149,69.0,35.56,2021-12-17,False
+4,SKU-1009,Titan Stove,Camping,Cooking,$50-149,89.0,47.35,2022-12-17,False
+5,SKU-1007,Air Pad Insulated,Camping,Sleeping,$50-149,119.0,61.39,2022-09-23,False
+6,SKU-1005,Alpine Down Bag -5C,Camping,Sleeping,$300+,329.0,178.23,2022-03-18,False
+7,SKU-1008,Camp Pillow,Camping,Sleeping,Under $50,29.0,16.11,2023-01-14,False
+8,SKU-1006,Trail Synthetic Bag,Camping,Sleeping,$50-149,149.0,72.87,2022-01-18,False
+9,SKU-1004,Basecamp 6P Tent,Camping,Tents,$300+,649.0,363.16,2023-09-12,False
+10,SKU-1001,Ridge 2P Tent,Camping,Tents,$150-299,289.0,156.87,2022-05-12,False
+11,SKU-1002,Ridge 4P Tent,Camping,Tents,$300+,429.0,235.88,2022-11-16,False
+12,SKU-1003,Summit Ultralight Tent,Camping,Tents,$300+,549.0,294.5,2025-03-01,True
+13,SKU-1017,Merino Crew Top,Clothing,Base Layers,$50-149,89.0,41.83,2022-02-09,False
+14,SKU-1018,Merino Leggings,Clothing,Base Layers,$50-149,79.0,35.36,2023-06-16,False
+15,SKU-1020,Sun Hoodie,Clothing,Base Layers,$50-149,59.0,27.33,2023-07-21,False
+16,SKU-1019,Tech Tee,Clothing,Base Layers,Under $50,39.0,16.27,2022-08-14,False
+17,SKU-1015,Fleece Midlayer,Clothing,Jackets,$50-149,99.0,43.51,2023-10-04,False
+18,SKU-1014,Puffer Down Jacket,Clothing,Jackets,$150-299,249.0,116.68,2022-06-01,False
+19,SKU-1013,Storm Shell Jacket,Clothing,Jackets,$150-299,279.0,132.13,2023-04-06,False
+20,SKU-1016,Wind Shell,Clothing,Jackets,$50-149,129.0,61.7,2021-08-10,False
+21,SKU-1033,GPS Handheld X2,Electronics,Navigation,$300+,399.0,279.24,2022-05-28,False
+22,SKU-1035,Headlamp 400lm,Electronics,Navigation,Under $50,49.0,30.69,2022-01-08,False
+23,SKU-1034,Satellite Messenger,Electronics,Navigation,$300+,349.0,225.93,2025-03-01,True
+24,SKU-1036,Solar Power Bank,Electronics,Navigation,$50-149,79.0,55.14,2022-01-17,False
+25,SKU-1023,Approach Shoe,Footwear,Hiking Boots,$150-299,169.0,91.02,2023-09-27,False
+26,SKU-1021,Ridgeline Mid GTX,Footwear,Hiking Boots,$150-299,229.0,130.88,2023-01-18,False
+27,SKU-1022,Trek Leather Boot,Footwear,Hiking Boots,$150-299,259.0,138.48,2021-08-13,False
+28,SKU-1025,Grip Trail Runner,Footwear,Trail Runners,$150-299,179.0,92.62,2025-03-01,True
+29,SKU-1026,Recovery Sandal,Footwear,Trail Runners,$50-149,59.0,31.03,2022-10-15,False
+30,SKU-1024,Swift Trail Runner,Footwear,Trail Runners,$150-299,159.0,83.11,2022-10-20,False
+31,SKU-1030,Expedition 65L,Packs,Backpacking,$300+,319.0,161.26,2023-03-06,False
+32,SKU-1032,Rain Cover,Packs,Backpacking,Under $50,29.0,13.45,2022-12-30,False
+33,SKU-1031,Trek 50L,Packs,Backpacking,$150-299,249.0,125.35,2021-11-30,False
+34,SKU-1027,Daylite 22L,Packs,Daypacks,$50-149,89.0,43.88,2021-09-05,False
+35,SKU-1029,Hydration Pack 12L,Packs,Daypacks,$50-149,99.0,49.04,2023-09-09,False
+36,SKU-1028,Summit 30L,Packs,Daypacks,$50-149,129.0,65.22,2022-11-17,False

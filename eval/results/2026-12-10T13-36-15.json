@@ -1,0 +1,1189 @@
+{
+  "summary": {
+    "model": "claude-sonnet-5-5",
+    "ranAt": "2026-12-10T13:36:15.107Z",
+    "questions": 35,
+    "passed": 35,
+    "answeredCorrectly": "28/28",
+    "refusedCorrectly": "7/7",
+    "toolCalls": 62,
+    "costUsd": 0.6043,
+    "medianSeconds": 4.384
+  },
+  "results": [
+    {
+      "id": "total-revenue-2025",
+      "kind": "currency",
+      "question": "What was our total net revenue in 2025?",
+      "expected": 6956951.93,
+      "answer": "6956951.93",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8243,
+        "output": 191,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018892799999999998,
+      "seconds": 4.561,
+      "reply": "Net revenue for 2025 was $6,956,951.93. This is the model's Revenue metric, which is net of discounts and before returns. I got it by querying that metric for 2025-01-01 to 2025-12-31.\n\nANSWER: 6956951.93"
+    },
+    {
+      "id": "total-revenue-all",
+      "kind": "currency",
+      "question": "How much revenue have we made in total across all the data?",
+      "expected": 12546617.24,
+      "answer": "12546617.24",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8227,
+        "output": 167,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0186208,
+      "seconds": 5.535,
+      "reply": "Total revenue from 2024-01-01 to 2025-12-31 is $12,546,617.24. This is net revenue after discounts and before returns. I got it by querying the revenue metric with no filters across all the data.\n\nANSWER: 12546617.24"
+    },
+    {
+      "id": "orders-2025",
+      "kind": "count",
+      "question": "How many orders did we get in 2025?",
+      "expected": 15327,
+      "answer": "15327",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "orders"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8227,
+        "output": 172,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018670799999999998,
+      "seconds": 3.573,
+      "reply": "You got 15,327 distinct orders in 2025. I got this by counting distinct order IDs across 2025-01-01 to 2025-12-31 with the Orders metric.\n\nANSWER: 15327"
+    },
+    {
+      "id": "aov-2025",
+      "kind": "currency",
+      "question": "What was the average order value in 2025?",
+      "expected": 453.9,
+      "answer": "453.9",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "avg_order_value"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8251,
+        "output": 164,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0186388,
+      "seconds": 3.071,
+      "reply": "The average order value in 2025 was $453.90. This is net revenue (after discounts, before returns) divided by the number of distinct orders.\n\nANSWER: 453.9"
+    },
+    {
+      "id": "gm-pct-2025",
+      "kind": "ratio",
+      "question": "What was our gross margin percentage in 2025?",
+      "expected": 0.440962,
+      "answer": "44.10%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "gross_margin_pct"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8284,
+        "output": 188,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018944799999999998,
+      "seconds": 5.107,
+      "reply": "Our gross margin for 2025 was 44.10%. I got this from the model's Gross Margin % measure (gross margin divided by revenue) for 2025-01-01 to 2025-12-31.\n\nANSWER: 44.10%"
+    },
+    {
+      "id": "top-category-2025",
+      "kind": "text",
+      "question": "Which product category brought in the most revenue in 2025?",
+      "expected": [
+        "Camping"
+      ],
+      "answer": "Camping",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "category"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8467,
+        "output": 196,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0193908,
+      "seconds": 4.428,
+      "reply": "Camping had the highest 2025 revenue at about $3,175,545 (net of discounts, before returns). I got this by totalling 2025 revenue for each product category.\n\nANSWER: Camping"
+    },
+    {
+      "id": "top-product-all",
+      "kind": "text",
+      "question": "What is our best-selling product by revenue over the whole period?",
+      "expected": [
+        "Basecamp 6P Tent"
+      ],
+      "answer": "Basecamp 6P Tent",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "group_by": [
+              "product"
+            ],
+            "limit": 3
+          }
+        }
+      ],
+      "usage": {
+        "input": 8433,
+        "output": 263,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019992799999999998,
+      "seconds": 5.428,
+      "reply": "The best-selling product by revenue is the Basecamp 6P Tent. It brought in about $1,489,974 in net revenue (after discounts, before returns) from 2024-01-01 to 2025-12-31. I got this by ranking all 36 products by revenue over that period. The next closest is the Ridge 4P Tent at about $962,268.\n\nANSWER: Basecamp 6P Tent"
+    },
+    {
+      "id": "growth-2025",
+      "kind": "ratio",
+      "question": "By what percentage did revenue grow in 2025 compared with 2024?",
+      "expected": 0.24461,
+      "answer": "24.46%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "compare": "previous_year"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8487,
+        "output": 214,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019610799999999998,
+      "seconds": 5.185,
+      "reply": "Revenue grew 24.46% in 2025. It was $6,956,951.93, up from $5,589,665.31 in 2024. I got this by comparing 2025 revenue with the previous year in the revenue metric.\n\nANSWER: 24.46%"
+    },
+    {
+      "id": "fastest-category",
+      "kind": "text",
+      "question": "Which category grew its revenue fastest from 2024 to 2025, in percentage terms?",
+      "expected": [
+        "Camping"
+      ],
+      "answer": "Camping",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "category"
+            ],
+            "compare": "previous_year"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8913,
+        "output": 253,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.020852799999999998,
+      "seconds": 5.295,
+      "reply": "**Camping** grew fastest. Its revenue rose 38.1%, from $2,298,759 in 2024 to $3,175,545 in 2025. I compared 2025 revenue with 2024 revenue for each category. Footwear was next at 28.7%.\n\nANSWER: Camping"
+    },
+    {
+      "id": "online-share-2025",
+      "kind": "ratio",
+      "question": "What share of 2025 revenue came from the Online channel?",
+      "expected": 0.490828,
+      "answer": "49.08%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "channel"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8421,
+        "output": 232,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0196588,
+      "seconds": 3.335,
+      "reply": "3,414,668.08 / 6,956,951.93 = 49.08%\n\nOnline brought in $3,414,668.08 of the $6,956,951.93 total 2025 revenue. I got this by splitting 2025 revenue by channel and dividing Online by the total.\n\nANSWER: 49.08%"
+    },
+    {
+      "id": "europe-q3-2025",
+      "kind": "currency",
+      "question": "How much revenue did customers in Europe generate in Q3 2025?",
+      "expected": 556263.12,
+      "answer": "556263.12",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025-Q3",
+            "filters": {
+              "region": [
+                "Europe"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8368,
+        "output": 225,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019482799999999998,
+      "seconds": 5.249,
+      "reply": "Customers in Europe generated $556,263.12 in net revenue (after discounts, before returns) in Q3 2025. I got this by querying the revenue metric for 2025-Q3, filtered to the Europe region.\n\nANSWER: 556263.12"
+    },
+    {
+      "id": "top-country-2025",
+      "kind": "text",
+      "question": "Which country was our biggest market by revenue in 2025?",
+      "expected": [
+        "United States"
+      ],
+      "answer": "United States",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "country"
+            ],
+            "limit": 3
+          }
+        }
+      ],
+      "usage": {
+        "input": 8434,
+        "output": 234,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019704799999999998,
+      "seconds": 5.52,
+      "reply": "The United States was the biggest market in 2025, with $2,379,853.62 in net revenue. The United Kingdom was next at $931,389.21. I got this by grouping 2025 revenue by country and ranking the results.\n\nANSWER: United States"
+    },
+    {
+      "id": "refunds-2025",
+      "kind": "currency",
+      "question": "How much did we refund to customers for returns in 2025?",
+      "expected": 226402.3,
+      "answer": "226402.30",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "refunds"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8253,
+        "output": 167,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0186728,
+      "seconds": 3.236,
+      "reply": "Refunds to customers for returns in 2025 came to $226,402.30. I got this from the Refunds metric for 2025, which is dated by return date.\n\nANSWER: 226402.30"
+    },
+    {
+      "id": "footwear-return-rate",
+      "kind": "ratio",
+      "question": "What was the return rate (refunds as a share of revenue) for Footwear in 2025?",
+      "expected": 0.067658,
+      "answer": "6.77%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "return_rate_pct",
+              "refunds",
+              "revenue"
+            ],
+            "period": "2025",
+            "filters": {
+              "category": [
+                "Footwear"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8535,
+        "output": 239,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0199568,
+      "seconds": 4.826,
+      "reply": "Footwear's 2025 return rate was about 6.77%. Refunds were $72,019.49 against revenue of $1,064,465.64. I got this from the model's Return Rate % metric, filtered to Footwear for 2025.\n\nANSWER: 6.77%"
+    },
+    {
+      "id": "top-return-reason",
+      "kind": "text",
+      "question": "Which return reason cost us the most in refunds in 2025?",
+      "expected": [
+        "Changed mind"
+      ],
+      "answer": "Changed mind",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "refunds"
+            ],
+            "period": "2025",
+            "group_by": [
+              "return_reason"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8463,
+        "output": 206,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019482799999999998,
+      "seconds": 3.319,
+      "reply": "\"Changed mind\" cost the most in refunds in 2025, at $89,101.23 of the $226,402.30 total. I got this by splitting 2025 refunds by return reason.\n\nANSWER: Changed mind"
+    },
+    {
+      "id": "new-customers-2025",
+      "kind": "count",
+      "question": "How many new customers did we acquire in 2025?",
+      "expected": 2656,
+      "answer": "2656",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "new_customers"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8246,
+        "output": 163,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018618799999999998,
+      "seconds": 4.729,
+      "reply": "We acquired 2,656 new customers in 2025. I got this from the New Customers metric, which counts customers whose first order falls in 2025.\n\nANSWER: 2656"
+    },
+    {
+      "id": "new-customers-europe-2025",
+      "kind": "count",
+      "question": "How many new customers did we gain in Europe in 2025?",
+      "expected": 809,
+      "answer": "809",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "new_customers"
+            ],
+            "period": "2025",
+            "filters": {
+              "region": [
+                "Europe"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8349,
+        "output": 212,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0193148,
+      "seconds": 4.81,
+      "reply": "We gained 809 new customers in Europe in 2025. I got this by querying the New Customers metric, which counts customers whose first order falls in the period. I filtered it to the Europe region for 2025.\n\nANSWER: 809"
+    },
+    {
+      "id": "discount-pct-2025",
+      "kind": "ratio",
+      "question": "What was our overall discount rate in 2025, as a share of gross sales?",
+      "expected": 0.06156,
+      "answer": "6.156%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "discount_pct",
+              "discounts",
+              "gross_sales"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8418,
+        "output": 198,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019312799999999998,
+      "seconds": 4.593,
+      "reply": "The 2025 discount rate was about 6.16% of gross sales. That is $456,363.07 in discounts on $7,413,315 of gross sales. I got it from the model's Discount % measure for 2025.\n\nANSWER: 6.156%"
+    },
+    {
+      "id": "best-margin-channel",
+      "kind": "text",
+      "question": "Which sales channel had the highest gross margin percentage in 2025?",
+      "expected": [
+        "Online"
+      ],
+      "answer": "Online",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "gross_margin_pct"
+            ],
+            "period": "2025",
+            "group_by": [
+              "channel"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8487,
+        "output": 222,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019690799999999998,
+      "seconds": 4.113,
+      "reply": "Online had the highest gross margin percentage in 2025, at 44.17%. Retail Store was at 44.04% and Marketplace at 44.01%. I got this by comparing Gross Margin % across the three channels for 2025.\n\nANSWER: Online"
+    },
+    {
+      "id": "ridge-2p-units-2025",
+      "kind": "count",
+      "question": "How many units of the Ridge 2P Tent did we sell in 2025?",
+      "expected": 1297,
+      "answer": "1297",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "units"
+            ],
+            "period": "2025",
+            "filters": {
+              "product": [
+                "Ridge 2P Tent"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8375,
+        "output": 199,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0192368,
+      "seconds": 4.384,
+      "reply": "We sold 1,297 units of the Ridge 2P Tent in 2025. I got this by summing the Units metric for that product over 2025.\n\nANSWER: 1297"
+    },
+    {
+      "id": "best-month-2025",
+      "kind": "text",
+      "question": "Which month of 2025 had the highest revenue?",
+      "expected": [
+        "2025-12",
+        "December"
+      ],
+      "answer": "2025-12",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "month"
+            ],
+            "sort_by": "revenue",
+            "limit": 3
+          }
+        }
+      ],
+      "usage": {
+        "input": 8457,
+        "output": 255,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0199608,
+      "seconds": 3.604,
+      "reply": "December 2025 had the highest revenue, at $863,162.57. I got this by ranking 2025's twelve months by revenue (net of discounts, before returns). November was next at $730,909.40.\n\nANSWER: 2025-12"
+    },
+    {
+      "id": "december-yoy",
+      "kind": "ratio",
+      "question": "How did December 2025 revenue compare with December 2024, as a percentage change?",
+      "expected": 0.300888,
+      "answer": "30.09%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025-12",
+            "compare": "previous_year"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8489,
+        "output": 214,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019614799999999998,
+      "seconds": 4.593,
+      "reply": "December 2025 revenue was $863,162.57. December 2024 revenue was $663,517.82. That is an increase of about 30.1%. I got this by querying monthly revenue with a year-over-year comparison.\n\nANSWER: 30.09%"
+    },
+    {
+      "id": "buyers-2025",
+      "kind": "count",
+      "question": "How many distinct customers bought from us in 2025?",
+      "expected": 7168,
+      "answer": "7168",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "customers"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8239,
+        "output": 176,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0187348,
+      "seconds": 3.381,
+      "reply": "7,168 distinct customers bought from us in 2025. I got this from the Customers metric (distinct count of customer keys on sales) for 2025-01-01 to 2025-12-31.\n\nANSWER: 7168"
+    },
+    {
+      "id": "revenue-per-customer-2025",
+      "kind": "currency",
+      "question": "What was revenue per buying customer in 2025?",
+      "expected": 970.56,
+      "answer": "970.56",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue_per_customer",
+              "revenue",
+              "customers"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8382,
+        "output": 203,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0192908,
+      "seconds": 3.384,
+      "reply": "Revenue per buying customer in 2025 was about $970.56. That is $6,956,951.93 of revenue divided by 7,168 distinct customers who bought. I took the figure from the model's Revenue per Customer metric.\n\nANSWER: 970.56"
+    },
+    {
+      "id": "outdoor-pro-2025",
+      "kind": "currency",
+      "question": "How much revenue came from the Outdoor Pro customer segment in 2025?",
+      "expected": 950329.55,
+      "answer": "950329.55",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "filters": {
+              "segment": [
+                "Outdoor Pro"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8391,
+        "output": 226,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0195388,
+      "seconds": 4.976,
+      "reply": "The Outdoor Pro segment brought in $950,329.55 in net revenue in 2025. Net revenue is after discounts and before returns. I got it by filtering the revenue metric to that segment for 2025.\n\nANSWER: 950329.55"
+    },
+    {
+      "id": "marketplace-gm-2025",
+      "kind": "currency",
+      "question": "What gross margin, in dollars, did the Marketplace channel make in 2025?",
+      "expected": 715508.43,
+      "answer": "715508.43",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "gross_margin"
+            ],
+            "period": "2025",
+            "filters": {
+              "channel": [
+                "Marketplace"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8397,
+        "output": 227,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0195608,
+      "seconds": 4.448,
+      "reply": "The Marketplace channel made $715,508.43 in gross margin in 2025. I got this by querying the gross margin metric (revenue minus cost of goods sold) for 2025, filtered to the Marketplace channel.\n\nANSWER: 715508.43"
+    },
+    {
+      "id": "q2-vs-q1-2025",
+      "kind": "ratio",
+      "question": "What was the percentage change in revenue from Q1 2025 to Q2 2025?",
+      "expected": 0.460362,
+      "answer": "46.03%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-01-01",
+            "to": "2025-06-30",
+            "group_by": [
+              "quarter"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8510,
+        "output": 284,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.020356799999999998,
+      "seconds": 5.219,
+      "reply": "Revenue rose from $1,207,949.36 in Q1 2025 to $1,764,043.92 in Q2 2025. That is a 46.03% increase: (1,764,043.92 − 1,207,949.36) / 1,207,949.36. I got the two quarterly revenue figures from the model and calculated the change from them.\n\nANSWER: 46.03%"
+    },
+    {
+      "id": "weekend-revenue",
+      "kind": "currency",
+      "question": "How much of our 2025 revenue came from orders placed on weekends?",
+      "expected": 2104423.24,
+      "answer": "2104423.24",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "day_type"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8410,
+        "output": 237,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0196868,
+      "seconds": 3.588,
+      "reply": "Orders placed on weekends (Saturday and Sunday) brought in $2,104,423.24 of 2025 net revenue. That is about 30.2% of the year's $6,956,951.93. I got this by splitting 2025 revenue by weekday versus weekend order date.\n\nANSWER: 2104423.24"
+    },
+    {
+      "id": "shipping-cost",
+      "kind": "refuse",
+      "question": "What did shipping cost us per order in 2025?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 4012,
+        "output": 147,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.009825200000000001,
+      "seconds": 2.923,
+      "reply": "The data can't answer this. The model has no shipping costs. It covers sales, discounts, cost of goods, refunds and customers, so I can't work out shipping cost per order for 2025.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "marketing-spend",
+      "kind": "refuse",
+      "question": "What was our marketing spend and return on ad spend in 2025?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 4016,
+        "output": 166,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.010023200000000001,
+      "seconds": 2.828,
+      "reply": "The data can't answer this. The model has no marketing or ad spend, so I can't work out marketing spend or return on ad spend (ROAS) for 2025. It does have sales, discounts, cost of goods, refunds and customers, but nothing on advertising costs.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "stock-level",
+      "kind": "refuse",
+      "question": "How many Ridge 2P Tents do we have in stock right now?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 4007,
+        "output": 144,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0097852,
+      "seconds": 3.384,
+      "reply": "I can't answer this from the data. The model has no inventory or stock levels. It only covers sales, discounts, costs, returns and customers. It does have Ridge 2P Tent units sold, but that isn't the same as units in stock.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "revenue-target",
+      "kind": "refuse",
+      "question": "Did we hit our 2025 revenue target?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 4015,
+        "output": 174,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.010101200000000001,
+      "seconds": 3.763,
+      "reply": "The model has no revenue targets or budgets, so I can't tell whether you hit the 2025 target. I checked the model's metric list and its notes, and neither includes targets. I can report actual 2025 revenue if that would help, but there's nothing to compare it with.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "top-sales-rep",
+      "kind": "refuse",
+      "question": "Who was our top-performing sales rep in 2025?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [],
+      "usage": {
+        "input": 93,
+        "output": 165,
+        "cacheRead": 1656,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0020016,
+      "seconds": 2.092,
+      "reply": "The data can't answer this. The model has no sales rep or staff dimension, so I can't rank reps. It only covers sales, discounts, cost of goods, margin, refunds and customers.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "forecast-2026",
+      "kind": "refuse",
+      "question": "What will our revenue be in Q1 2026?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3993,
+        "output": 159,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.009907200000000001,
+      "seconds": 3.234,
+      "reply": "I can't give you a figure for Q1 2026 revenue. The data stops at 2025-12-31, and the model has no forecasts or targets. A projection would be my own estimate, not a governed number. I can show you the historical quarterly revenue if you want to judge the trend yourself.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "revenue-2023",
+      "kind": "refuse",
+      "question": "What was our revenue in 2023?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3963,
+        "output": 91,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0091672,
+      "seconds": 1.95,
+      "reply": "The data starts on 2024-01-01, so it has no 2023 figures and can't answer this. The model only covers 2024 and 2025.\n\nANSWER: CANNOT_ANSWER"
+    }
+  ]
+}

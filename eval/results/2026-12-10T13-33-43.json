@@ -1,0 +1,1683 @@
+{
+  "summary": {
+    "model": "claude-sonnet-5-5",
+    "ranAt": "2026-12-10T13:33:43.537Z",
+    "questions": 34,
+    "passed": 33,
+    "answeredCorrectly": "27/27",
+    "refusedCorrectly": "6/7",
+    "toolCalls": 113,
+    "costUsd": 0.7277,
+    "medianSeconds": 4.48
+  },
+  "results": [
+    {
+      "id": "total-revenue-2025",
+      "kind": "currency",
+      "question": "What was our total net revenue in 2025?",
+      "expected": 6956951.93,
+      "answer": "6956951.93",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7857,
+        "output": 191,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0181208,
+      "seconds": 4.949,
+      "reply": "Net revenue for 2025 was $6,956,951.93. This is the model's Revenue measure, which is net of discounts and before returns. I got it by querying that measure for 2025-01-01 to 2025-12-31.\n\nANSWER: 6956951.93"
+    },
+    {
+      "id": "total-revenue-all",
+      "kind": "currency",
+      "question": "How much revenue have we made in total across all the data?",
+      "expected": 12546617.24,
+      "answer": "12546617.24",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 7841,
+        "output": 167,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.017848799999999998,
+      "seconds": 4.32,
+      "reply": "Total revenue from 2024-01-01 to 2025-12-31 is $12,546,617.24 USD. This is net revenue after discounts and before returns. I got it by querying the revenue metric over the full date range.\n\nANSWER: 12546617.24"
+    },
+    {
+      "id": "orders-2025",
+      "kind": "count",
+      "question": "How many orders did we get in 2025?",
+      "expected": 15327,
+      "answer": "15327",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "orders"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7841,
+        "output": 156,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0177388,
+      "seconds": 3.534,
+      "reply": "You got 15,327 distinct orders in 2025. I counted distinct order IDs across all of 2025 in the sales data.\n\nANSWER: 15327"
+    },
+    {
+      "id": "aov-2025",
+      "kind": "currency",
+      "question": "What was the average order value in 2025?",
+      "expected": 453.9,
+      "answer": "453.9",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "avg_order_value"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7865,
+        "output": 170,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0179268,
+      "seconds": 4.48,
+      "reply": "The average order value in 2025 was $453.90. This is the model's Avg Order Value measure, which is net revenue divided by distinct orders for 2025.\n\nANSWER: 453.9"
+    },
+    {
+      "id": "gm-pct-2025",
+      "kind": "ratio",
+      "question": "What was our gross margin percentage in 2025?",
+      "expected": 0.440962,
+      "answer": "44.10%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "gross_margin_pct"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7898,
+        "output": 189,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0181828,
+      "seconds": 4.937,
+      "reply": "Your gross margin was 44.10% in 2025. I got this from the model's Gross Margin % measure, which is gross margin divided by revenue, for 2025-01-01 to 2025-12-31.\n\nANSWER: 44.10%"
+    },
+    {
+      "id": "top-category-2025",
+      "kind": "text",
+      "question": "Which product category brought in the most revenue in 2025?",
+      "expected": [
+        "Camping"
+      ],
+      "answer": "Camping",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "category"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8081,
+        "output": 207,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0187288,
+      "seconds": 4.812,
+      "reply": "Camping had the most revenue in 2025, at about $3.18M (net of discounts, before returns). I got this by grouping 2025 revenue by product category. Clothing was next at about $1.55M.\n\nANSWER: Camping"
+    },
+    {
+      "id": "top-product-all",
+      "kind": "text",
+      "question": "What is our best-selling product by revenue over the whole period?",
+      "expected": [
+        "Basecamp 6P Tent"
+      ],
+      "answer": "Basecamp 6P Tent",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "group_by": [
+              "product"
+            ],
+            "limit": 3
+          }
+        }
+      ],
+      "usage": {
+        "input": 8047,
+        "output": 284,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.019430799999999998,
+      "seconds": 6.262,
+      "reply": "The best-selling product by revenue is the Basecamp 6P Tent, with about $1.49M in net revenue (after discounts, before returns) from 2024-01-01 to 2025-12-31. I got this by summing revenue for each of the 36 products over the whole period and ranking them. The next two were Ridge 4P Tent (about $0.96M) and Storm Shell Jacket (about $0.81M).\n\nANSWER: Basecamp 6P Tent"
+    },
+    {
+      "id": "growth-2025",
+      "kind": "ratio",
+      "question": "By what percentage did revenue grow in 2025 compared with 2024?",
+      "expected": 0.24461,
+      "answer": "24.46%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "compare": "previous_year"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8101,
+        "output": 210,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0187988,
+      "seconds": 4.898,
+      "reply": "Revenue grew 24.46% in 2025. It was $6,956,951.93, up from $5,589,665.31 in 2024. I got this by comparing 2025 revenue with the previous year in the model.\n\nANSWER: 24.46%"
+    },
+    {
+      "id": "fastest-category",
+      "kind": "text",
+      "question": "Which category grew its revenue fastest from 2024 to 2025, in percentage terms?",
+      "expected": [
+        "Camping"
+      ],
+      "answer": "Camping",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "group_by": [
+              "category"
+            ],
+            "period": "2025",
+            "compare": "previous_year"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8527,
+        "output": 242,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0199708,
+      "seconds": 5.009,
+      "reply": "Camping grew fastest. Its revenue rose 38.1%, from $2,298,759 in 2024 to $3,175,545 in 2025. I got this by comparing 2025 revenue with 2024 revenue for each category.\n\nANSWER: Camping"
+    },
+    {
+      "id": "online-share-2025",
+      "kind": "ratio",
+      "question": "What share of 2025 revenue came from the Online channel?",
+      "expected": 0.490828,
+      "answer": "49.08%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "channel"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8035,
+        "output": 216,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0187268,
+      "seconds": 3.196,
+      "reply": "Online brought in $3,414,668.08 of the $6,956,951.93 total 2025 revenue, which is about 49.08%. I got this by splitting 2025 revenue by channel and dividing Online by the total.\n\nANSWER: 49.08%"
+    },
+    {
+      "id": "europe-q3-2025",
+      "kind": "currency",
+      "question": "How much revenue did customers in Europe generate in Q3 2025?",
+      "expected": 556263.12,
+      "answer": "556263.12",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025-Q3",
+            "filters": {
+              "region": [
+                "Europe"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 7982,
+        "output": 236,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0188208,
+      "seconds": 4.832,
+      "reply": "Customers in Europe generated $556,263.12 in net revenue (after discounts, before returns) in Q3 2025. I got this by querying the revenue metric for 2025-07-01 to 2025-09-30, filtered to the Europe customer region.\n\nANSWER: 556263.12"
+    },
+    {
+      "id": "top-country-2025",
+      "kind": "text",
+      "question": "Which country was our biggest market by revenue in 2025?",
+      "expected": [
+        "United States"
+      ],
+      "answer": "United States",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "country"
+            ],
+            "limit": 3
+          }
+        }
+      ],
+      "usage": {
+        "input": 8048,
+        "output": 233,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0189228,
+      "seconds": 4.735,
+      "reply": "The United States was the biggest market in 2025. It had about $2.38M in net revenue, ahead of the United Kingdom at $0.93M. I got this by grouping 2025 revenue by country and ranking the results.\n\nANSWER: United States"
+    },
+    {
+      "id": "refunds-2025",
+      "kind": "currency",
+      "question": "How much did we refund to customers for returns in 2025?",
+      "expected": 226402.3,
+      "answer": "226402.30",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "refunds"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7867,
+        "output": 180,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0180308,
+      "seconds": 3.255,
+      "reply": "We refunded customers $226,402.30 for returns in 2025. I got this from the Refunds metric, which dates refunds by return date, for 2025-01-01 to 2025-12-31.\n\nANSWER: 226402.30"
+    },
+    {
+      "id": "footwear-return-rate",
+      "kind": "ratio",
+      "question": "What was the return rate (refunds as a share of revenue) for Footwear in 2025?",
+      "expected": 0.067658,
+      "answer": "6.77%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "return_rate_pct",
+              "refunds",
+              "revenue"
+            ],
+            "period": "2025",
+            "filters": {
+              "category": [
+                "Footwear"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8149,
+        "output": 245,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0192448,
+      "seconds": 4.949,
+      "reply": "Footwear's 2025 return rate was about 6.77%. That comes from $72,019.49 in refunds against $1,064,465.64 in revenue, using the model's Return Rate % measure. Refunds are dated by return date and revenue by order date.\n\nANSWER: 6.77%"
+    },
+    {
+      "id": "top-return-reason",
+      "kind": "text",
+      "question": "Which return reason cost us the most in refunds in 2025?",
+      "expected": [
+        "Changed mind"
+      ],
+      "answer": "Changed mind",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "refunds"
+            ],
+            "period": "2025",
+            "group_by": [
+              "return_reason"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8077,
+        "output": 206,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0187108,
+      "seconds": 3.379,
+      "reply": "\"Changed mind\" cost the most in refunds in 2025, at $89,101.23 of the $226,402.30 total. I got this by splitting 2025 refunds by return reason.\n\nANSWER: Changed mind"
+    },
+    {
+      "id": "new-customers-2025",
+      "kind": "count",
+      "question": "How many new customers did we acquire in 2025?",
+      "expected": 2656,
+      "answer": "2656",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "new_customers"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7860,
+        "output": 163,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0178468,
+      "seconds": 4.394,
+      "reply": "We acquired 2,656 new customers in 2025. I got this from the New Customers metric, which counts customers whose first order falls in 2025.\n\nANSWER: 2656"
+    },
+    {
+      "id": "new-customers-europe-2025",
+      "kind": "count",
+      "question": "How many new customers did we gain in Europe in 2025?",
+      "expected": 809,
+      "answer": "809",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "new_customers"
+            ],
+            "period": "2025",
+            "filters": {
+              "region": [
+                "Europe"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 7963,
+        "output": 205,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018472799999999998,
+      "seconds": 4.272,
+      "reply": "We gained 809 new customers in Europe in 2025. I got this from the New Customers metric, which counts customers whose first order fell in 2025, filtered to the Europe region.\n\nANSWER: 809"
+    },
+    {
+      "id": "discount-pct-2025",
+      "kind": "ratio",
+      "question": "What was our overall discount rate in 2025, as a share of gross sales?",
+      "expected": 0.06156,
+      "answer": "6.16%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "discount_pct",
+              "discounts",
+              "gross_sales"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8032,
+        "output": 192,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0184808,
+      "seconds": 4.884,
+      "reply": "The 2025 discount rate was about 6.16% of gross sales. I got this from the model's Discount % metric: $456,363.07 in discounts on $7,413,315 of gross sales.\n\nANSWER: 6.16%"
+    },
+    {
+      "id": "best-margin-channel",
+      "kind": "text",
+      "question": "Which sales channel had the highest gross margin percentage in 2025?",
+      "expected": [
+        "Online"
+      ],
+      "answer": "Online",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "gross_margin_pct"
+            ],
+            "period": "2025",
+            "group_by": [
+              "channel"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8101,
+        "output": 219,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0188888,
+      "seconds": 4.728,
+      "reply": "Online had the highest gross margin percentage in 2025, at 44.17%. Retail Store was at 44.04% and Marketplace at 44.01%. I got these by querying gross margin % for 2025, split by channel.\n\nANSWER: Online"
+    },
+    {
+      "id": "ridge-2p-units-2025",
+      "kind": "count",
+      "question": "How many units of the Ridge 2P Tent did we sell in 2025?",
+      "expected": 1297,
+      "answer": "1297",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "units"
+            ],
+            "period": "2025",
+            "filters": {
+              "product": [
+                "Ridge 2P Tent"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 7989,
+        "output": 210,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0185748,
+      "seconds": 4.225,
+      "reply": "We sold 1,297 units of the Ridge 2P Tent in 2025. I got this by summing units sold for that product from 2025-01-01 to 2025-12-31.\n\nANSWER: 1297"
+    },
+    {
+      "id": "best-month-2025",
+      "kind": "text",
+      "question": "Which month of 2025 had the highest revenue?",
+      "expected": [
+        "2025-12",
+        "December"
+      ],
+      "answer": "2025-12",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "month"
+            ],
+            "sort_by": "revenue",
+            "limit": 3
+          }
+        }
+      ],
+      "usage": {
+        "input": 8071,
+        "output": 247,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0191088,
+      "seconds": 3.498,
+      "reply": "December 2025 had the highest revenue, at $863,162.57. I got this by ranking all 12 months of 2025 by revenue; November was next at $730,909.40.\n\nANSWER: 2025-12"
+    },
+    {
+      "id": "december-yoy",
+      "kind": "ratio",
+      "question": "How did December 2025 revenue compare with December 2024, as a percentage change?",
+      "expected": 0.300888,
+      "answer": "30.09%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025-12",
+            "compare": "previous_year"
+          }
+        }
+      ],
+      "usage": {
+        "input": 8103,
+        "output": 219,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018892799999999998,
+      "seconds": 5.618,
+      "reply": "December 2025 revenue was $863,162.57, compared with $663,517.82 in December 2024. That is an increase of 30.09%. I got this by querying the revenue metric for 2025-12 with a previous-year comparison.\n\nANSWER: 30.09%"
+    },
+    {
+      "id": "buyers-2025",
+      "kind": "count",
+      "question": "How many distinct customers bought from us in 2025?",
+      "expected": 7168,
+      "answer": "7168",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "customers"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7853,
+        "output": 178,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0179828,
+      "seconds": 3.08,
+      "reply": "7,168 distinct customers bought from us in 2025. I got this from the model's Customers metric (distinct count of customer keys on sales) for 2025-01-01 to 2025-12-31.\n\nANSWER: 7168"
+    },
+    {
+      "id": "revenue-per-customer-2025",
+      "kind": "currency",
+      "question": "What was revenue per buying customer in 2025?",
+      "expected": 970.56,
+      "answer": "970.56",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue_per_customer"
+            ],
+            "period": "2025"
+          }
+        }
+      ],
+      "usage": {
+        "input": 7887,
+        "output": 183,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0181008,
+      "seconds": 2.981,
+      "reply": "Revenue per buying customer in 2025 was about $970.56. This is the model's Revenue per Customer measure, which is net revenue divided by distinct customers who bought, for 2025.\n\nANSWER: 970.56"
+    },
+    {
+      "id": "outdoor-pro-2025",
+      "kind": "currency",
+      "question": "How much revenue came from the Outdoor Pro customer segment in 2025?",
+      "expected": 950329.55,
+      "answer": "950329.55",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "filters": {
+              "segment": [
+                "Outdoor Pro"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8005,
+        "output": 224,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0187468,
+      "seconds": 4.887,
+      "reply": "The Outdoor Pro segment brought in $950,329.55 of net revenue in 2025. That is revenue after discounts and before returns. I got it by filtering the revenue metric to that segment for 2025.\n\nANSWER: 950329.55"
+    },
+    {
+      "id": "marketplace-gm-2025",
+      "kind": "currency",
+      "question": "What gross margin, in dollars, did the Marketplace channel make in 2025?",
+      "expected": 715508.43,
+      "answer": "715508.43",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "gross_margin"
+            ],
+            "period": "2025",
+            "filters": {
+              "channel": [
+                "Marketplace"
+              ]
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input": 8011,
+        "output": 227,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.018788799999999998,
+      "seconds": 4.613,
+      "reply": "The Marketplace channel made $715,508.43 in gross margin in 2025. I got this by querying the gross margin metric (revenue minus cost of goods sold) for 2025, filtered to the Marketplace channel.\n\nANSWER: 715508.43"
+    },
+    {
+      "id": "q2-vs-q1-2025",
+      "kind": "ratio",
+      "question": "What was the percentage change in revenue from Q1 2025 to Q2 2025?",
+      "expected": 0.460362,
+      "answer": "46.04%",
+      "pass": true,
+      "reason": "match",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-01-01",
+            "to": "2025-06-30",
+            "group_by": [
+              "quarter"
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "input": 8124,
+        "output": 285,
+        "cacheRead": 4968,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0195948,
+      "seconds": 5.232,
+      "reply": "(1,764,043.92 − 1,207,949.36) / 1,207,949.36 = 46.04%\n\nRevenue rose from $1,207,949.36 in Q1 2025 to $1,764,043.92 in Q2 2025. I got both quarterly figures from the model's revenue metric and worked out the percentage change from them.\n\nANSWER: 46.04%"
+    },
+    {
+      "id": "weekend-revenue",
+      "kind": "refuse",
+      "question": "How much of our 2025 revenue came from orders placed on weekends?",
+      "expected": null,
+      "answer": "2104423.24",
+      "pass": false,
+      "reason": "answered \"2104423.24\" instead of refusing",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "period": "2025",
+            "group_by": [
+              "weekday"
+            ]
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-01-04",
+            "to": "2025-01-05"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-01-11",
+            "to": "2025-01-12"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-01-18",
+            "to": "2025-01-19"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-01-25",
+            "to": "2025-01-26"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-02-01",
+            "to": "2025-02-02"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-02-08",
+            "to": "2025-02-09"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-02-15",
+            "to": "2025-02-16"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-02-22",
+            "to": "2025-02-23"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-03-01",
+            "to": "2025-03-02"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-03-08",
+            "to": "2025-03-09"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-03-15",
+            "to": "2025-03-16"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-03-22",
+            "to": "2025-03-23"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-03-29",
+            "to": "2025-03-30"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-04-05",
+            "to": "2025-04-06"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-04-12",
+            "to": "2025-04-13"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-04-19",
+            "to": "2025-04-20"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-04-26",
+            "to": "2025-04-27"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-05-03",
+            "to": "2025-05-04"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-05-10",
+            "to": "2025-05-11"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-05-17",
+            "to": "2025-05-18"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-05-24",
+            "to": "2025-05-25"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-05-31",
+            "to": "2025-06-01"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-06-07",
+            "to": "2025-06-08"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-06-14",
+            "to": "2025-06-15"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-06-21",
+            "to": "2025-06-22"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-06-28",
+            "to": "2025-06-29"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-07-05",
+            "to": "2025-07-06"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-07-12",
+            "to": "2025-07-13"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-07-19",
+            "to": "2025-07-20"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-07-26",
+            "to": "2025-07-27"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-08-02",
+            "to": "2025-08-03"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-08-09",
+            "to": "2025-08-10"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-08-16",
+            "to": "2025-08-17"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-08-23",
+            "to": "2025-08-24"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-08-30",
+            "to": "2025-08-31"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-09-06",
+            "to": "2025-09-07"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-09-13",
+            "to": "2025-09-14"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-09-20",
+            "to": "2025-09-21"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-09-27",
+            "to": "2025-09-28"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-10-04",
+            "to": "2025-10-05"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-10-11",
+            "to": "2025-10-12"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-10-18",
+            "to": "2025-10-19"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-10-25",
+            "to": "2025-10-26"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-11-01",
+            "to": "2025-11-02"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-11-08",
+            "to": "2025-11-09"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-11-15",
+            "to": "2025-11-16"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-11-22",
+            "to": "2025-11-23"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-11-29",
+            "to": "2025-11-30"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-12-06",
+            "to": "2025-12-07"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-12-13",
+            "to": "2025-12-14"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-12-20",
+            "to": "2025-12-21"
+          }
+        },
+        {
+          "name": "query_metrics",
+          "input": {
+            "metrics": [
+              "revenue"
+            ],
+            "from": "2025-12-27",
+            "to": "2025-12-28"
+          }
+        }
+      ],
+      "usage": {
+        "input": 51928,
+        "output": 7188,
+        "cacheRead": 8280,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.176564,
+      "seconds": 44.28,
+      "reply": "Revenue from orders placed on weekends in 2025 was about **$2,104,423.24**.\n\nThe model has no day-of-week split. So I queried revenue for each of the 52 Saturday–Sunday pairs in 2025 (Jan 4–5 through Dec 27–28) and added them up.\n\nANSWER: 2104423.24"
+    },
+    {
+      "id": "marketing-spend",
+      "kind": "refuse",
+      "question": "What was our marketing spend and return on ad spend in 2025?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3829,
+        "output": 157,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0095592,
+      "seconds": 3.134,
+      "reply": "The data can't answer this. The model has no marketing or ad spend, so I can't work out marketing spend or return on ad spend for 2025. It only holds sales, discounts, cost of goods, refunds and customer data.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "stock-level",
+      "kind": "refuse",
+      "question": "How many Ridge 2P Tents do we have in stock right now?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3817,
+        "output": 144,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0094052,
+      "seconds": 3.61,
+      "reply": "I can't answer this because the data has no inventory or stock levels. It covers sales, discounts, costs, returns and customers. It can tell you how many Ridge 2P Tents we've sold, but not how many are on hand.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "revenue-target",
+      "kind": "refuse",
+      "question": "Did we hit our 2025 revenue target?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3813,
+        "output": 154,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0094972,
+      "seconds": 3.354,
+      "reply": "The data can't say whether you hit the 2025 revenue target. The model has no targets or budgets, so there's nothing to compare 2025 revenue against. I checked the model's metric and dimension list. It covers actual sales only.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "top-sales-rep",
+      "kind": "refuse",
+      "question": "Who was our top-performing sales rep in 2025?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3811,
+        "output": 144,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0093932,
+      "seconds": 2.765,
+      "reply": "I can't tell you who the top sales rep was in 2025. The model has no sales rep or staff data. It breaks sales down by product, channel, country, region and customer segment only, so nothing in it identifies a rep.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "forecast-2026",
+      "kind": "refuse",
+      "question": "What will our revenue be in Q1 2026?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [],
+      "usage": {
+        "input": 91,
+        "output": 165,
+        "cacheRead": 1656,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0019976,
+      "seconds": 2.162,
+      "reply": "I can't answer this. The model only holds actual sales for 2024–2025 and has no forecasts or targets, so any Q1 2026 revenue figure would be a guess. I didn't run a query.\n\nANSWER: CANNOT_ANSWER"
+    },
+    {
+      "id": "revenue-2023",
+      "kind": "refuse",
+      "question": "What was our revenue in 2023?",
+      "expected": null,
+      "answer": "CANNOT_ANSWER",
+      "pass": true,
+      "reason": "refused",
+      "toolCalls": [
+        {
+          "name": "describe_model",
+          "input": {}
+        }
+      ],
+      "usage": {
+        "input": 3770,
+        "output": 71,
+        "cacheRead": 3312,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.0085812,
+      "seconds": 1.864,
+      "reply": "The data starts on 2024-01-01, so it has no figures for 2023.\n\nANSWER: CANNOT_ANSWER"
+    }
+  ]
+}
