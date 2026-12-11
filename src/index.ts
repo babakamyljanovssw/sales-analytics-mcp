@@ -12,11 +12,14 @@ const identityProvider = signInProvider();
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(o => o.trim()).filter(Boolean);
 
-const { app, mcpUrl } = createApp({ publicUrl, identityProvider, allowedOrigins });
+const stateFile = process.env.STATE_FILE || undefined;
+
+const { app, mcpUrl } = createApp({ publicUrl, identityProvider, allowedOrigins, stateFile });
 
 const server = app.listen(port, host, () => {
   console.log(`Sales Analytics MCP server listening on ${host}:${port}`);
   console.log(`MCP endpoint: ${mcpUrl.href}`);
+  console.log(stateFile ? `Sign-ins kept across restarts in ${stateFile}` : 'Sign-ins kept in memory only (set STATE_FILE to keep them across restarts)');
   console.log(identityProvider ? `Sign-in: ${identityProvider.name}` : 'Sign-in: consent screen only (configure GitHub or Microsoft Entra, see README)');
   console.log(`Add it to Claude Code: claude mcp add --transport http sales-analytics ${mcpUrl.href}`);
 });

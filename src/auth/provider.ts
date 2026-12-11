@@ -17,6 +17,7 @@ import type {
 } from '@modelcontextprotocol/sdk/shared/auth.js';
 import { renderConsentPage } from './consent.js';
 import { IdentityProviderError, type IdentityProvider, type SignedInUser } from './identity.js';
+import { StateFile } from './state-file.js';
 
 export const SCOPES = ['sales:read'] as const;
 
@@ -55,6 +56,15 @@ interface IssuedGrant {
   user?: SignedInUser;
 }
 
+/** What survives a restart: registered clients and token grants (tokens only as hashes). */
+interface SavedState {
+  version: 1;
+  clients: OAuthClientInformationFull[];
+  accessTokens: [string, SavedGrant][];
+  refreshTokens: [string, SavedGrant][];
+}
+type SavedGrant = Omit<IssuedGrant, 'resource'> & { resource: string };
+
 interface CodeGrant extends IssuedGrant {
   codeChallenge: string;
   redirectUri: string;
@@ -67,6 +77,12 @@ interface CodeGrant extends IssuedGrant {
 class ClientsStore implements OAuthRegisteredClientsStore {
   private readonly clients = new Map<string, OAuthClientInformationFull>();
 
+  constructor(private readonly onChange: () => void = () => {}) {}
+
+  all() {
+    return [...this.clients.values()];
+  }
+
   getClient(clientId: string) {
     return this.clients.get(clientId);
   }
@@ -77,6 +93,7 @@ class ClientsStore implements OAuthRegisteredClientsStore {
       if (oldest) this.clients.delete(oldest);
     }
     this.clients.set(client.client_id, client);
+    this.onChange();
     return client;
   }
 }
@@ -93,11 +110,13 @@ class ClientsStore implements OAuthRegisteredClientsStore {
  * before the consent screen, and every grant carries who they are. Without one, the
  * consent screen alone approves (handy for local development and tests).
  *
- * Storage is in-memory to keep the demo self-contained; swap the Maps for Redis or a
- * database for production.
+ * Everything is kept in memory. With a state file, registered clients and token grants
+ * are also saved to disk and loaded on start, so a restart or redeploy does not sign
+ * everyone out. Login and consent requests and authorization codes last minutes and stay
+ * in memory only. For several instances, swap the Maps for Redis or a database.
  */
 export class McpOAuthProvider implements OAuthServerProvider {
-  readonly clientsStore = new ClientsStore();
+  readonly clientsStore = new ClientsStore(() => this.save());
 
   private readonly pending = new Map<string, PendingRequest>();
   private readonly logins = new Map<string, PendingLogin>();
@@ -105,12 +124,51 @@ export class McpOAuthProvider implements OAuthServerProvider {
   private readonly accessTokens = new Map<string, IssuedGrant>();
   private readonly refreshTokens = new Map<string, IssuedGrant>();
 
+  private readonly stateFile?: StateFile<SavedState>;
+  private loading = false;
+
   constructor(
     private readonly resource: URL,
     private readonly now: () => number = Date.now,
-    readonly identityProvider?: IdentityProvider
+    readonly identityProvider?: IdentityProvider,
+    /** Path of a JSON file that keeps clients and tokens across restarts. */
+    stateFile?: string
   ) {
+    if (stateFile) {
+      this.stateFile = new StateFile<SavedState>(stateFile);
+      this.load();
+    }
     setInterval(() => this.sweep(), MINUTE).unref();
+  }
+
+  private load() {
+    const state = this.stateFile!.load();
+    if (state?.version !== 1) return;
+    this.loading = true;
+    for (const client of state.clients) this.clientsStore.registerClient(client);
+    this.loading = false;
+    const now = this.now();
+    const restore = (target: Map<string, IssuedGrant>, saved: [string, SavedGrant][]) => {
+      for (const [key, grant] of saved) {
+        // Skip expired grants, and grants for another address (PUBLIC_URL changed).
+        if (grant.expiresAt < now || grant.resource !== this.resource.href) continue;
+        target.set(key, { ...grant, resource: this.resource });
+      }
+    };
+    restore(this.accessTokens, state.accessTokens);
+    restore(this.refreshTokens, state.refreshTokens);
+  }
+
+  private save() {
+    if (!this.stateFile || this.loading) return;
+    const saved = (store: Map<string, IssuedGrant>): [string, SavedGrant][] =>
+      [...store].map(([key, grant]) => [key, { ...grant, resource: grant.resource.href }]);
+    this.stateFile.save({
+      version: 1,
+      clients: this.clientsStore.all(),
+      accessTokens: saved(this.accessTokens),
+      refreshTokens: saved(this.refreshTokens)
+    });
   }
 
   // ---- /authorize: validate, then show the consent screen ---------------------
@@ -317,6 +375,7 @@ export class McpOAuthProvider implements OAuthServerProvider {
     for (const store of [this.accessTokens, this.refreshTokens]) {
       if (store.get(key)?.clientId === client.client_id) store.delete(key);
     }
+    this.save();
   }
 
   // ---- internals ---------------------------------------------------------------
@@ -327,6 +386,7 @@ export class McpOAuthProvider implements OAuthServerProvider {
     const base = { clientId, scopes, resource: this.resource, user };
     this.accessTokens.set(hash(accessToken), { ...base, expiresAt: this.now() + TTL.accessToken });
     this.refreshTokens.set(hash(refreshToken), { ...base, expiresAt: this.now() + TTL.refreshToken });
+    this.save(); // also records the old refresh token as used, when this is a refresh
     return {
       access_token: accessToken,
       token_type: 'Bearer',
@@ -363,9 +423,15 @@ export class McpOAuthProvider implements OAuthServerProvider {
 
   private sweep() {
     const now = this.now();
+    let tokensRemoved = false;
     for (const store of [this.pending, this.logins, this.codes, this.accessTokens, this.refreshTokens] as Map<string, { expiresAt: number }>[]) {
-      for (const [key, value] of store) if (value.expiresAt < now) store.delete(key);
+      for (const [key, value] of store) {
+        if (value.expiresAt >= now) continue;
+        store.delete(key);
+        if (store === this.accessTokens || store === this.refreshTokens) tokensRemoved = true;
+      }
     }
+    if (tokensRemoved) this.save();
   }
 }
 
